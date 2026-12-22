@@ -1,0 +1,2 @@
+{"id": "a", "protocol": "synthetic-v1", "code_nll": [1.2, 1.0, 0.9, 1.2, 1.3], "prefix_nll": [0.7, 0.1, 0.8, 0.5, 0.2], "quality": [10, 30, 15, 20, 12]}
+{"id": "b", "protocol": "synthetic-v1", "code_nll": [1.2, 1.0, 0.9, 1.2, 1.3], "prefix_nll": [null, null, null, null, null], "quality": [20, 18, 25, 30, 10]}
