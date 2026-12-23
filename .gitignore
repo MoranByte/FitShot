@@ -18,5 +18,8 @@ dist/
 dataset/
 models/
 outputs/
-data/*
+data/**
 !data/demo.jsonl
+!data/JCSD/
+!data/CommitBench/
+!data/*/README.md

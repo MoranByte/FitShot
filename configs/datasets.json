@@ -1,0 +1,63 @@
+{
+  "revision": "1500792cd6998308da046ba72b688156b2ffa471",
+  "inputs": {
+    "train.csv": "23adc5ca32088e9991882ccd252b0579b95d22d07dc9b0bce739f4e920c96f04",
+    "val.csv": "c73f0ad411a9cbb5a6ae4a0d8c72344bec9a3c71a9afe4238f3165a8d5eba342",
+    "test.csv": "64ec4a0fdeb084e55bf8630a9da5339dd624f9f76b3f094d02dc82b42faf002d",
+    "test.jsonl": "329fc3f7e90189bb33c3728febe296bbee21750bacf277f1c9e5eea01c936075",
+    "valid.jsonl": "273da87fc031f42dbae5f2b22d65b7aa26ff1940d6995f46f54660f3769cfa76",
+    "train.jsonl": "e50df383f42fb89ef785018d2107c160eb9b2fece6f99c21bc7c8978ce139616"
+  },
+  "splits": {
+    "commit_test": {
+      "count": 22484,
+      "sha256": "1b728987691f66a83acf366203f98922643d49e996e98ff8df53f6762bb8f98f"
+    },
+    "commit_valid": {
+      "count": 22455,
+      "sha256": "df61cca7500f33338f91a30a310163fce8da849945db875cfb73e43439595542"
+    },
+    "commit_train": {
+      "count": 101581,
+      "sha256": "b3347ef3214ebf48026b10d99487803b55455dde60edeac9fd979737c4fe84d2"
+    },
+    "comment_test": {
+      "count": 6489,
+      "sha256": "0f3acea6b0677e33fb1b63979d866bfac4a858e63bda400b00805f3ca7ba1a6d"
+    },
+    "comment_valid": {
+      "count": 6392,
+      "sha256": "539527182efdca00897e989ae045582287b25c790c32afcf30e0bd2d9f1b86c5"
+    },
+    "comment_train": {
+      "count": 58112,
+      "sha256": "04fca8c221f4668b3ff7c99cb70e1fd23dd976aefc6602e45271ac612828f380"
+    }
+  },
+  "jcsd": {
+    "jcsd_train.jsonl": {
+      "url": "https://raw.githubusercontent.com/xing-hu/TL-CodeSum/f2c176eb8f7ad7bfb1d7d47efac807f9d21c1085/data/train/train.json",
+      "sha256": "8e0464637872cc64e3b67e3f92137bf8ebf61f5e6a878213f518763d1cb05bd0"
+    },
+    "jcsd_valid.jsonl": {
+      "url": "https://raw.githubusercontent.com/xing-hu/TL-CodeSum/f2c176eb8f7ad7bfb1d7d47efac807f9d21c1085/data/valid/valid.json",
+      "sha256": "5ffc37700dd032d55414c43396036593db2364cd7a74257ccc202316e98f5748"
+    },
+    "jcsd_test.jsonl": {
+      "url": "https://raw.githubusercontent.com/xing-hu/TL-CodeSum/f2c176eb8f7ad7bfb1d7d47efac807f9d21c1085/data/test/test.json",
+      "sha256": "69c0cb429014ee17e350cf7bb37e64432836acbc1be06cf885db8e8d6423a97d"
+    },
+    "jcsd_train.token.code": {
+      "url": "https://raw.githubusercontent.com/xing-hu/TL-CodeSum/f2c176eb8f7ad7bfb1d7d47efac807f9d21c1085/data/train/train.token.code",
+      "sha256": "ca11c5a7a089ef3fb054ca721f72c5f79a5d3d97afd5198e429d769d063fb062"
+    },
+    "jcsd_valid.token.code": {
+      "url": "https://raw.githubusercontent.com/xing-hu/TL-CodeSum/f2c176eb8f7ad7bfb1d7d47efac807f9d21c1085/data/valid/valid.token.code",
+      "sha256": "e2f6a12244ea0f1078fc10ad3db3fce61bce3e0182e14b334e280475845d7477"
+    },
+    "jcsd_test.token.code": {
+      "url": "https://raw.githubusercontent.com/xing-hu/TL-CodeSum/f2c176eb8f7ad7bfb1d7d47efac807f9d21c1085/data/test/test.token.code",
+      "sha256": "45200ca3034a13da30de45f65204d1ee315ddf2774718d1c2953f6b7de267eef"
+    }
+  }
+}

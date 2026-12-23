@@ -1,1 +1,1 @@
-from .stage2 import select
+from .selection.fitshot import select

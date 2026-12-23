@@ -4,18 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fitshot"
-version = "0.1.0"
+version = "0.2.0"
 description = "Adaptive demonstration counts for code comment and commit message generation"
 requires-python = ">=3.10"
 readme = "README.md"
-dependencies = ["numpy>=1.23", "rank-bm25==0.2.2"]
+dependencies = ["numpy==1.26.4", "rank-bm25==0.2.2", "scipy>=1.10", "PyYAML>=6"]
 
 [project.optional-dependencies]
-scoring = ["torch>=2.0"]
+scoring = ["torch==2.4.0","transformers==4.43.2","accelerate>=0.32,<1"]
 
 [project.scripts]
 fitshot = "fitshot.__main__:main"
 
 [tool.setuptools]
-packages = ["fitshot", "fitshot.stage1", "fitshot.stage2"]
-package-dir = {fitshot = "code/FitShot"}
+packages = ["fitshot","fitshot.stage1","fitshot.stage2","fitshot.retrieval","fitshot.prompts","fitshot.inference","fitshot.selection","fitshot.preprocessing","fitshot.baselines","fitshot.evaluation","fitshot.evaluation.metrics","fitshot.evaluation.main_results","fitshot.evaluation.ablation","fitshot.evaluation.efficiency","fitshot.evaluation.sensitivity"]
+package-dir = {fitshot = "code/FitShot", "fitshot.baselines" = "code/baselines", "fitshot.evaluation" = "code/evaluation"}
