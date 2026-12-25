@@ -2,20 +2,14 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 
 
-def select_top_bottom_indices(scores, k):
+def select_top_indices(scores, k):
     scores = np.asarray(scores)
     k = min(k, len(scores))
     if k <= 0:
-        return [], [], [], []
+        return [], []
     top_indices = np.argpartition(scores, -k)[-k:]
     top_indices = top_indices[np.argsort(scores[top_indices])[::-1]]
-    bottom_indices = np.argpartition(scores, k - 1)[:k]
-    bottom_indices = bottom_indices[np.argsort(scores[bottom_indices])]
-    top_result = top_indices.tolist()
-    bottom_result = bottom_indices.tolist()
-    top_scores = [float(scores[idx]) for idx in top_result]
-    bottom_scores = [float(scores[idx]) for idx in bottom_result]
-    return top_result, top_scores, bottom_result, bottom_scores
+    return top_indices.tolist(), scores[top_indices].tolist()
 
 
 def accumulate(ptr, indices, data, columns, size):
@@ -83,7 +77,7 @@ class Retriever:
 
     def rank(self, query):
         scores = self.get_scores(query)
-        indices, values, _, _ = select_top_bottom_indices(scores, 80)
+        indices, values = select_top_indices(scores, 80)
         return dict(rank=indices[:30], scores=values[:6])
 
     def retrieve(self, query, n=5):
