@@ -35,7 +35,7 @@ FitShot/
 │   │   │   ├── code_nll.py
 │   │   │   ├── prefix_nll.py
 │   │   │   └── fitshot.py
-│   │   ├── stage1/                      # Legacy import paths
+│   │   ├── stage1/
 │   │   ├── stage2/
 │   │   ├── __main__.py                  # Cached loss selection
 │   │   └── run_fitshot.py
@@ -55,7 +55,9 @@ FitShot/
 │       │   ├── cider.py
 │       │   └── bertscore.py
 │       ├── main_results/evaluate.py
-│       ├── ablation/components.py
+│       ├── ablation/
+│       │   ├── components.py
+│       │   └── bootstrap.py
 │       ├── sensitivity/sweep.py
 │       ├── efficiency/
 │       │   ├── benchmark.py
@@ -84,6 +86,7 @@ FitShot/
 │   ├── tiny_fixture.py
 │   └── smoke_gpu.sh
 ├── tests/
+│   ├── test_analysis.py
 │   ├── test_fitshot.py
 │   └── test_pipeline.py
 ├── environment.yml
@@ -208,7 +211,20 @@ The report includes all fixed counts, seed-42 Random, MBR, Full-output NLL and F
 
 ### Ablation and Sensitivity
 
-The `ablation` section evaluates code alone, prefix alone, equal weights, z-score normalization and min-max normalization. The `sensitivity` section varies prefix length over 1, 2, 4, 6 and 8 and code weight over 0.0 to 1.0 in steps of 0.1. These analyses reuse cached losses. They do not fit a selector.
+The report includes the exact mean under uniform random selection (`random_expected`). The `full8_metrics` fields restrict comparisons to queries where all five selector prefixes contain eight valid tokens.
+
+The default report compares FitShot with code only, prefix only, equal weights, z-score normalization and min-max normalization. It also varies the prefix length from 1 to 8 and the code weight from 0 to 1 in steps of 0.1.
+
+Run the following analyses on a complete offline split. For older scored files without code identities or HF query losses, first run the replay command above on the saved generations.
+
+```bash
+bash scripts/run_evaluation.sh outputs/comment/CL-7B/scored.jsonl \
+  --extended --bootstrap 60 --meteor-jar /path/to/meteor-1.5/meteor-1.5.jar \
+  > outputs/comment/CL-7B/analysis.json
+```
+
+* **Extended sensitivity** uses HF FP32 losses for both code and answer tokens. The `hf_sensitivity` section compares FitShot and prefix-only selection at 1, 2, 4, 6, 8, 10, 12, 16, 24, 32 and all valid tokens. Shorter answers contribute all available body tokens. At eight tokens, it also varies the code weight from 0.1 to 0.9 for raw, z-score and min-max scoring. Different scoring backends can yield different choices at eight tokens.
+* **Paired comparisons** report FitShot minus each ablation in metric points, with 95% percentile intervals for BLEU, ROUGE-L and optional METEOR. The bootstrap resamples groups of identical whitespace-normalized code with seed 20261024. Use `--bootstrap 60` for the six-model study (4,000 draws) or `--bootstrap 30` for the three-model study (100,000 draws). The Bonferroni correction covers five BLEU contrasts per model across both tasks. Each command evaluates one model and task.
 
 ### Inference Efficiency
 
@@ -222,4 +238,4 @@ python -m fitshot.evaluation.efficiency.report outputs/timing.jsonl
 
 ### Reproduction Checks
 
-See the [reproduction record](REPRODUCIBILITY.md) for the model groups, artifact hashes and measured differences. The release was checked against archived split hashes and BM25 rankings, sampled prompts, cached selector decisions and selected metric vectors. The GPU smoke test uses a tiny randomly initialized model. The ten-model experiment was not rerun in full for this release. Hardware, batching and floating-point kernels can affect decoding. In particular, this implementation consolidates historical sharded generation into a per-query loop and records vLLM prompt probabilities during generation. Exact equality with every historical prediction and latency is unverified.
+See [Reproduction checks](REPRODUCIBILITY.md) for model coverage, comparisons with saved results and limits on numerical agreement.

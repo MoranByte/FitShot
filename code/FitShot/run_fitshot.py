@@ -218,6 +218,7 @@ def pipeline(a):
             result = offline.replay(engine, tok, task, q, pool, r, limits)
             result.update(
                 score_run=run,
+                code_identity=hashlib.sha256(" ".join(q["code"].split()).encode()).hexdigest(),
                 score_backend=r["selector_protocol"],
                 full_score_backend="hf-fp32-head",
                 reference=q["nl"],

@@ -147,18 +147,19 @@ def replay(engine, tok, task, q, pool, row, limits):
             full_nll=None,
             prefix_losses=[],
             body_token_nll=[],
+            replay_code_nll=None,
         )
         if t["finish_reason"] == "context_overflow":
             continue
         body = t["body_positions"]
         generated = t["generated_token_ids"]
-        targets = pos if strategy == "hf-fp32-head" else []
-        targets = targets + [len(ids) + i for i in body]
+        targets = pos + [len(ids) + i for i in body]
         losses = engine.losses(ids + generated, targets) if targets else []
         p = losses[-len(body) :] if body else []
         t.update(body_token_nll=p, full_nll=sum(p) / len(p) if p else None)
+        t["replay_code_nll"] = sum(losses[: len(pos)]) / len(pos)
         if strategy == "hf-fp32-head":
-            t["code_nll"] = sum(losses[: len(pos)]) / len(pos)
+            t["code_nll"] = t["replay_code_nll"]
             prefix = p[:8]
         elif strategy == "hf-comment":
             probe = comment_probe(engine, tok, q, pool, t["demo_indices"], limits)
