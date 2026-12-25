@@ -6,11 +6,11 @@ CL-13B:
   name: CodeLlama-13b-Instruct-hf
   repository: codellama/CodeLlama-13b-Instruct-hf
   revision: 745795438019e47e4dad1347a0093e11deee4c68
-Qwen-7B:
+QC-7B:
   name: Qwen2.5-Coder-7B-Instruct
   repository: Qwen/Qwen2.5-Coder-7B-Instruct
   revision: c03e6d358207e414f1eca0bb1891e29f1db0e242
-Llama-8B:
+LL-8B:
   name: Llama-3.1-8B-Instruct
   repository: meta-llama/Llama-3.1-8B-Instruct
   revision: 0e9e39f249a16976918f6564b8830bc894c89659
@@ -18,10 +18,6 @@ DS-16B:
   name: DeepSeek-Coder-V2-Lite-Instruct
   repository: deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct
   revision: e434a23f91ba5b4923cf6c9d9a238eb4a08e3a11
-Gemma-7B:
-  name: codegemma-7b-it
-  repository: google/codegemma-7b-it
-  revision: 078cdc51070553d1636d645c9a238f3b0914459a
 DS-6.7B:
   name: deepseek-coder-6.7b-instruct
   repository: deepseek-ai/deepseek-coder-6.7b-instruct
@@ -34,11 +30,3 @@ Yi-9B:
   name: Yi-Coder-9B-Chat
   repository: 01-ai/Yi-Coder-9B-Chat
   revision: 356a1f8d4e4a606d0b879e54191ca809918576b8
-OpenCoder-8B:
-  name: OpenCoder-8B-Instruct
-  repository: infly/OpenCoder-8B-Instruct
-  revision: 01badbbf10c2dfd7e2a0b5f570065ef44548576c
-bert:
-  name: roberta-large
-  repository: FacebookAI/roberta-large
-  revision: 722cf37b1afa9454edce342e7895e588b6ff1d59

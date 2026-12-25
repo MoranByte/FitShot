@@ -6,10 +6,7 @@ import time
 
 def install_rope_capacity(capacity, audit):
     import torch
-    from vllm.model_executor.layers.rotary_embedding import (
-        RotaryEmbedding,
-        GemmaRotaryEmbedding,
-    )
+    from vllm.model_executor.layers.rotary_embedding import RotaryEmbedding
 
     if getattr(RotaryEmbedding, "_fitshot_capacity_patch", False):
         return
@@ -18,7 +15,7 @@ def install_rope_capacity(capacity, audit):
     def init(self, *args, **kwargs):
         original(self, *args, **kwargs)
         if (
-            type(self) not in (RotaryEmbedding, GemmaRotaryEmbedding)
+            type(self) is not RotaryEmbedding
             or self.max_position_embeddings >= capacity
         ):
             return

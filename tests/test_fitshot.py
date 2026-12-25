@@ -2,9 +2,9 @@ import importlib.util
 import unittest
 from types import SimpleNamespace
 from fitshot import select
-from fitshot.stage1.prompts import messages
-from fitshot.stage1.retrieval import Retriever
-from fitshot.stage2.scoring import body_positions, score
+from fitshot.prompts import messages
+from fitshot.retrieval.bm25 import Retriever
+from fitshot.selection.code_nll import body_positions, score
 
 
 class Characters:

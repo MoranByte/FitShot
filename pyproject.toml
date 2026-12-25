@@ -17,5 +17,5 @@ scoring = ["torch==2.4.0","transformers==4.43.2","accelerate>=0.32,<1"]
 fitshot = "fitshot.__main__:main"
 
 [tool.setuptools]
-packages = ["fitshot","fitshot.stage1","fitshot.stage2","fitshot.retrieval","fitshot.prompts","fitshot.inference","fitshot.selection","fitshot.preprocessing","fitshot.baselines","fitshot.evaluation","fitshot.evaluation.metrics","fitshot.evaluation.main_results","fitshot.evaluation.ablation","fitshot.evaluation.efficiency","fitshot.evaluation.sensitivity"]
+packages = ["fitshot","fitshot.retrieval","fitshot.prompts","fitshot.inference","fitshot.selection","fitshot.preprocessing","fitshot.baselines","fitshot.evaluation","fitshot.evaluation.metrics","fitshot.evaluation.main_results","fitshot.evaluation.ablation","fitshot.evaluation.efficiency","fitshot.evaluation.sensitivity"]
 package-dir = {fitshot = "code/FitShot", "fitshot.baselines" = "code/baselines", "fitshot.evaluation" = "code/evaluation"}

@@ -1,7 +1,6 @@
 """Single query at a time, method order rotated for every query."""
 import random, time
 import torch
-from ..metrics.bleu import sentence_bleu
 from ...inference.logprobs import finalize
 
 METHODS = ["Random", "Adaptive-k", "FitShot", "MBR", "ConE"]
@@ -30,7 +29,6 @@ def benchmark(trial, queries, pool, ranks, size, warmup):
                 row = trial.run(method, q, pool, item)
                 sync()
                 row.update(latency_ms=(time.perf_counter() - start) * 1000, phase=phase)
-                row["bleu"] = sentence_bleu(row["prediction"], q["nl"])
                 results[method] = finalize(row, trial.tok)
                 yield row
             if phase == "warmup":

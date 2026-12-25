@@ -1,18 +1,16 @@
-"""The four additional models use their native template without automatic BOS."""
+"""Scoring protocols for BM25 and ConE rankings."""
 from pathlib import Path
 
 NATIVE = (
     "deepseek-coder-6.7b-instruct",
     "starcoder2-15b-instruct-v0.1",
     "Yi-Coder-9B-Chat",
-    "OpenCoder-8B-Instruct",
 )
 ORIGINAL = (
     "CodeLlama-7b-Instruct-hf",
     "CodeLlama-13b-Instruct-hf",
     "DeepSeek-Coder-V2-Lite-Instruct",
     "Llama-3.1-8B-Instruct",
-    "codegemma-7b-it",
     "Qwen2.5-Coder-7B-Instruct",
 )
 

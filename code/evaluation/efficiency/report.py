@@ -14,7 +14,7 @@ def summary(path):
             raise ValueError("Duplicate sample")
         values[r["idx"]] = [
             r[k]
-            for k in ["latency_ms", "decoded_tokens", "prefill_tokens_actual", "bleu"]
+            for k in ["latency_ms", "decoded_tokens", "prefill_tokens_actual"]
         ]
     if not data or len({tuple(sorted(v)) for v in data.values()}) != 1:
         raise ValueError("Unpaired data")
@@ -24,11 +24,8 @@ def summary(path):
             method=method,
             count=len(a),
             mean_ms=a[:, 0].mean(),
-            median_ms=np.median(a[:, 0]),
-            p95_ms=np.percentile(a[:, 0], 95),
             decoded=a[:, 1].mean(),
             prefill=a[:, 2].mean(),
-            BLEU=a[:, 3].mean() * 100,
         )
 
 

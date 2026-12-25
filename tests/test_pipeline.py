@@ -7,7 +7,6 @@ from tempfile import TemporaryDirectory
 from fitshot.inference.logprobs import sampled, finalize
 from fitshot.evaluation.metrics import compute
 from fitshot.baselines.adaptive_k import adaptive
-from fitshot.baselines.full_output_nll import choose
 from fitshot.baselines.mbr import mbr
 from fitshot.retrieval.cone import cone_order
 from fitshot.evaluation.main_results.evaluate import evaluate
@@ -17,15 +16,6 @@ class MetricTests(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(mbr([""] * 5), 1)
         self.assertEqual(mbr(["", "one", "", "", ""]), 2)
-        self.assertEqual(
-            choose(
-                [
-                    dict(n=1, full_nll=None, code_nll=1),
-                    dict(n=2, full_nll=2, code_nll=3),
-                ]
-            ),
-            2,
-        )
 
     def test_metrics(self):
         results = compute(
@@ -34,7 +24,7 @@ class MetricTests(unittest.TestCase):
         self.assertEqual(results["EM"].tolist(), [100, 0])
         self.assertAlmostEqual(results["CIDEr"][0], 10.0)
         self.assertAlmostEqual(results["BLEU"][1], 36.787944117)
-        self.assertEqual(results["ROUGE_L"].tolist(), [100, 0])
+        self.assertEqual(set(results), {"EM", "BLEU", "CIDEr"})
 
     def test_lookups(self):
         result = SimpleNamespace(
@@ -48,7 +38,6 @@ class MetricTests(unittest.TestCase):
 
     def test_ranking(self):
         scores = [10, 7, 6, 5, 4, 3]
-        self.assertEqual(adaptive(scores, False), 5)
         self.assertEqual(adaptive(scores), 1)
         self.assertEqual(cone_order([2, 1, 1, None, 3, 4]), [1, 2, 0, 4, 5])
 
@@ -196,7 +185,12 @@ class PipelineTests(unittest.TestCase):
             with TemporaryDirectory() as d:
                 p = Path(d) / "scored.jsonl"
                 p.write_text(json.dumps(result) + "\n")
-                table = evaluate(p)
-                self.assertEqual(
-                    table["methods"]["FitShot"], table["sensitivity"]["N8_alpha0.6"]
-                )
+                table = evaluate(p, sensitivity=True)
+                self.assertEqual(len(table["sensitivity"]), 19)
+                self.assertEqual(set(table["ablation"]), {"code_only", "prefix_only"})
+                self.assertIn("Adaptive_k", table["methods"])
+                result["ranking"] = "cone"
+                p.write_text(json.dumps(result) + "\n")
+                methods = evaluate(p)["methods"]
+                self.assertEqual(methods["ConE"]["counts"], [0, 0, 0, 0, 1])
+                self.assertEqual(set(methods), {"FitShot", "ConE", "Best_Fixed"})

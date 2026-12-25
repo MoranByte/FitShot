@@ -1,5 +1,5 @@
-def adaptive(scores, real_sixth=True):
-    if len(scores) < 5 + int(real_sixth):
-        raise ValueError("Insufficient BM25 scores")
-    v = list(scores[:5]) + [scores[5] if real_sixth else 0.0]
-    return max(range(1, 6), key=lambda i: v[i - 1] - v[i])
+def adaptive(scores):
+    """Choose the count before the largest consecutive BM25 score gap."""
+    if len(scores) < 6:
+        raise ValueError("Six BM25 scores are required for five gaps")
+    return max(range(1, 6), key=lambda i: scores[i - 1] - scores[i])

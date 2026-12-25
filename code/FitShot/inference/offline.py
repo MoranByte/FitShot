@@ -135,7 +135,7 @@ def generate(engine, tok, task, q, pool, order, limits, ranking):
 
 
 def replay(engine, tok, task, q, pool, row, limits):
-    """HF FP32 body replay for the full-output-NLL baseline, separate selector."""
+    """Replay the prefix budgets in Figure 5 with a common HF scoring head."""
     strategy = row["selector_protocol"]
     for t in row["trials"]:
         ids, pos, _ = prepare(tok, task, q, pool, t["demo_indices"])
@@ -144,7 +144,6 @@ def replay(engine, tok, task, q, pool, row, limits):
         t.update(
             code_nll=None,
             prefix_nll=None,
-            full_nll=None,
             prefix_losses=[],
             body_token_nll=[],
             replay_code_nll=None,
@@ -156,7 +155,7 @@ def replay(engine, tok, task, q, pool, row, limits):
         targets = pos + [len(ids) + i for i in body]
         losses = engine.losses(ids + generated, targets) if targets else []
         p = losses[-len(body) :] if body else []
-        t.update(body_token_nll=p, full_nll=sum(p) / len(p) if p else None)
+        t["body_token_nll"] = p
         t["replay_code_nll"] = sum(losses[: len(pos)]) / len(pos)
         if strategy == "hf-fp32-head":
             t["code_nll"] = t["replay_code_nll"]
